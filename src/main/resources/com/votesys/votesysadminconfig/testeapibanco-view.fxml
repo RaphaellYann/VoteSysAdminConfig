@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane focusTraversable="true" prefHeight="200.0" prefWidth="300.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.votesys.votesysadminconfig.controller.TesteBancoApiBancoController">
+   <children>
+      <Button layoutX="238.0" layoutY="160.0" mnemonicParsing="false" onAction="#voltar" text="Voltar" />
+      <Button layoutX="116.0" layoutY="160.0" mnemonicParsing="false" onAction="#consultar" text="Consultar" />
+      <Label layoutX="47.0" layoutY="30.0" text="CEP" />
+      <TextField fx:id="txtCep" layoutX="75.0" layoutY="26.0" />
+      <Label layoutX="21.0" layoutY="82.0" text="Endereço" />
+      <TextArea fx:id="txtEndereco" layoutX="75.0" layoutY="67.0" prefHeight="85.0" prefWidth="150.0" visible="true" />
+   </children>
+</AnchorPane>

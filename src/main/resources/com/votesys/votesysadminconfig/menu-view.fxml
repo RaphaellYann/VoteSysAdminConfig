@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="200.0" prefWidth="300.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.votesys.votesysadminconfig.controller.MenuController">
+   <children>
+       <Button layoutX="250.0" layoutY="166.0" mnemonicParsing="false" onAction="#sair" text="Sair" />
+      <Button layoutY="100.0" mnemonicParsing="false" onAction="#abrirMenu" text="Configuração Administrador" />
+      <Button layoutX="27.0" layoutY="66.0" mnemonicParsing="false" onAction="#abrirAdminConfig" text="Admin Config" />
+   </children>
+</AnchorPane>
