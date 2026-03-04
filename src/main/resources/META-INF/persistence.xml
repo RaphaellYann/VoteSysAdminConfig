@@ -1,11 +1,11 @@
 <persistence xmlns="https://jakarta.ee/xml/ns/persistence" version="3.0">
     <persistence-unit name="exemploPU">
-        <class>com.votesys.votesysadminconfig.model.Endereco</class>
-        <class>com.votesys.votesysadminconfig.model.Admin</class>
+        <class>com.express.expressadminconfig.model.Endereco</class>
+        <class>com.express.expressadminconfig.model.Admin</class>
 
         <properties>
             <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
-            <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/votesys"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/express"/>
             <property name="jakarta.persistence.jdbc.user" value="postgres"/>
             <property name="jakarta.persistence.jdbc.password" value="moga10"/>
 

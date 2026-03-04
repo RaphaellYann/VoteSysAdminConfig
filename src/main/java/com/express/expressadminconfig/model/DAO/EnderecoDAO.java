@@ -1,6 +1,6 @@
-package com.votesys.votesysadminconfig.model.DAO;
+package com.express.expressadminconfig.model.DAO;
 
-import com.votesys.votesysadminconfig.model.Endereco;
+import com.express.expressadminconfig.model.Endereco;
 import jakarta.persistence.EntityManager;
 
 public class EnderecoDAO {

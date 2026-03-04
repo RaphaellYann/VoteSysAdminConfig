@@ -9,9 +9,9 @@ module com.votesys.votesysadminconfig {
 
     requires jbcrypt;
 
-    opens com.votesys.votesysadminconfig.model to org.hibernate.orm.core;
-    opens com.votesys.votesysadminconfig to javafx.fxml;
-    exports com.votesys.votesysadminconfig;
-    exports com.votesys.votesysadminconfig.controller;
-    opens com.votesys.votesysadminconfig.controller to javafx.fxml;
+    opens com.express.expressadminconfig.model to org.hibernate.orm.core;
+    opens com.express.expressadminconfig to javafx.fxml;
+    exports com.express.expressadminconfig;
+    exports com.express.expressadminconfig.controller;
+    opens com.express.expressadminconfig.controller to javafx.fxml;
 }

@@ -1,4 +1,4 @@
-package com.votesys.votesysadminconfig.utils;
+package com.express.expressadminconfig.utils;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;

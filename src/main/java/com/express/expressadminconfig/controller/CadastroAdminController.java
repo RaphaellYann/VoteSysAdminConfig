@@ -1,8 +1,8 @@
-package com.votesys.votesysadminconfig.controller;
+package com.express.expressadminconfig.controller;
 
-import com.votesys.votesysadminconfig.model.Admin;
-import com.votesys.votesysadminconfig.model.DAO.AdminDAO;
-import com.votesys.votesysadminconfig.utils.JPAUtils;
+import com.express.expressadminconfig.model.Admin;
+import com.express.expressadminconfig.model.DAO.AdminDAO;
+import com.express.expressadminconfig.utils.JPAUtils;
 import jakarta.persistence.EntityManager;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -25,19 +25,21 @@ public class CadastroAdminController {
     private TextField emailField;
 
     @FXML
-    private TextField cpfField;
-
-    @FXML
     private PasswordField senhaField;
+
+    // --- CORREÇÃO: A declaração que faltava ---
+    @FXML
+    private TextField telefoneField;
 
     @FXML
     void cadastrar(ActionEvent event) {
         String nome = nomeField.getText();
         String email = emailField.getText();
-        String cpf = cpfField.getText();
         String senha = senhaField.getText();
+        // Verifica se o campo telefone existe para evitar NullPointerException
+        String telefone = telefoneField != null ? telefoneField.getText() : "";
 
-        if (nome.isEmpty() || email.isEmpty() || cpf.isEmpty() || senha.isEmpty()) {
+        if (nome.isEmpty() || email.isEmpty() || senha.isEmpty() || telefone.isEmpty()) {
             showAlert(Alert.AlertType.ERROR, "Erro de Validação", "Todos os campos são obrigatórios!");
             return;
         }
@@ -45,31 +47,40 @@ public class CadastroAdminController {
         Admin admin = new Admin();
         admin.setNome(nome);
         admin.setEmail(email);
-        admin.setCpf(cpf);
+        admin.setTelefone(telefone);
+        admin.setRole("ROLE_ADMIN");
 
-        admin.setRole("ROLE_ADMIN_GERAL");
-
+        // Hash da senha
         String hashSenha = BCrypt.hashpw(senha, BCrypt.gensalt());
         admin.setSenha(hashSenha);
 
+        EntityManager em = null;
         try {
-            EntityManager em = JPAUtils.getEntityManager();
+            em = JPAUtils.getEntityManager();
+
+            // --- ALTERAÇÃO: Removemos o begin() e commit() daqui ---
+            // O AdminDAO já deve estar abrindo e fechando a transação internamente.
+
             AdminDAO adminDAO = new AdminDAO(em);
             adminDAO.salvar(admin);
-            em.close();
 
-            showAlert(Alert.AlertType.INFORMATION, "Sucesso", "Admin Geral Cadastrado!");
+            // Se chegou aqui, é porque salvou com sucesso
+            showAlert(Alert.AlertType.INFORMATION, "Sucesso", "Administrador cadastrado com sucesso!");
             limparCampos();
 
         } catch (Exception e) {
             e.printStackTrace();
             showAlert(Alert.AlertType.ERROR, "Erro no Banco de Dados", "Erro: " + e.getMessage());
+        } finally {
+            if (em != null) {
+                em.close();
+            }
         }
     }
 
     @FXML
     void voltar(ActionEvent event) throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/votesys/votesysadminconfig/menu-view.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/express/expressadminconfig/menu-view.fxml"));
         Scene scene = new Scene(loader.load());
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.setScene(scene);
@@ -87,7 +98,8 @@ public class CadastroAdminController {
     private void limparCampos() {
         nomeField.clear();
         emailField.clear();
-        cpfField.clear();
         senhaField.clear();
+        // Limpar o telefone também
+        if (telefoneField != null) telefoneField.clear();
     }
 }

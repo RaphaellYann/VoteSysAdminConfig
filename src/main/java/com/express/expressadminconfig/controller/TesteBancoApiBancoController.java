@@ -1,8 +1,8 @@
-package com.votesys.votesysadminconfig.controller;
+package com.express.expressadminconfig.controller;
 
-import com.votesys.votesysadminconfig.model.DAO.EnderecoDAO;
-import com.votesys.votesysadminconfig.model.Endereco;
-import com.votesys.votesysadminconfig.utils.JPAUtils;
+import com.express.expressadminconfig.model.DAO.EnderecoDAO;
+import com.express.expressadminconfig.model.Endereco;
+import com.express.expressadminconfig.utils.JPAUtils;
 import jakarta.persistence.EntityManager;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -71,7 +71,7 @@ public class TesteBancoApiBancoController {
     }
 
     public void voltar(ActionEvent event) throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/votesys/votesysadminconfig/menu-view.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/express/expressadminconfig/menu-view.fxml"));
         Scene scene = new Scene(loader.load());
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.setScene(scene);

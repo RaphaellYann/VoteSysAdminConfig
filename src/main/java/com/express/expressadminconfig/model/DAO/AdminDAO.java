@@ -1,6 +1,6 @@
-package com.votesys.votesysadminconfig.model.DAO;
+package com.express.expressadminconfig.model.DAO;
 
-import com.votesys.votesysadminconfig.model.Admin;
+import com.express.expressadminconfig.model.Admin;
 import jakarta.persistence.EntityManager;
 
 public class AdminDAO {

@@ -1,4 +1,4 @@
-package com.votesys.votesysadminconfig.model;
+package com.express.expressadminconfig.model;
 
 import jakarta.persistence.*;
 

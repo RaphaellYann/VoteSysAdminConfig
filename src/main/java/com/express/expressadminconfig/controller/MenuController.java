@@ -1,4 +1,4 @@
-package com.votesys.votesysadminconfig.controller;
+package com.express.expressadminconfig.controller;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
@@ -17,7 +17,7 @@ public class MenuController {
     }
 
     public void abrirMenu(ActionEvent event) throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/votesys/votesysadminconfig/testeapibanco-view.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/express/expressadminconfig/testeapibanco-view.fxml"));
         Scene scene = new Scene(loader.load());
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.setScene(scene);
@@ -25,7 +25,7 @@ public class MenuController {
 
 
     public void abrirAdminConfig(ActionEvent event) throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/votesys/votesysadminconfig/cadastro-admin.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/express/expressadminconfig/cadastro-admin.fxml"));
         Scene scene = new Scene(loader.load());
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.setScene(scene);
